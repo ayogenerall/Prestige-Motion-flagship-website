@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact Us | Prestige Motion Car Rentals</title>
-<meta name="description" content="Book your Prestige Motion rental online, or reach out with questions. Serving Atlanta, Maryland, Washington DC, and Northern Virginia.">
+<meta name="description" content="Book your Prestige Motion rental online, or reach out with questions. Serving Metro Atlanta, Georgia.">
 <link rel="icon" type="image/png" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
@@ -115,7 +115,7 @@
         </div>
         <div class="bg-pmbg/70 border border-pmline rounded-xl p-5 backdrop-blur">
           <h3 class="font-display uppercase text-sm mb-3 text-pmsilver">Service Area</h3>
-          <p class="text-pmmute text-xs leading-6">Atlanta &middot; Maryland<br>Washington DC &middot; N. Virginia</p>
+          <p class="text-pmmute text-xs leading-6">Atlanta, GA<br>Metro Atlanta Area</p>
         </div>
         <div class="bg-pmbg/70 border border-pmline rounded-xl p-5 backdrop-blur">
           <h3 class="font-display uppercase text-sm mb-3 text-pmsilver">Contact</h3>
@@ -151,49 +151,56 @@
           <div class="w-10 h-10 rounded-full border border-pmline flex items-center justify-center shrink-0 mt-0.5">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-pmred" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           </div>
-          <p class="text-pmwhite">Self-service pickup locations across Atlanta, MD, DC &amp; N. Virginia</p>
+          <p class="text-pmwhite">Self-service pickup and free delivery across Metro Atlanta</p>
         </div>
       </div>
     </div>
 
-    <form class="card-elevated rounded-2xl p-7 md:p-9 space-y-5">
+    <form id="bookingForm" data-page="contact.html" class="card-elevated rounded-2xl p-7 md:p-9 space-y-5" novalidate>
       <h3 class="font-display uppercase text-lg mb-2 text-center tracking-wide">Booking &amp; Reservations</h3>
       <div class="grid sm:grid-cols-2 gap-5">
         <div>
-          <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Full Name *</label>
-          <input type="text" required placeholder="Full Name" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:border-pmsilver/50">
+          <label for="bf-name" class="text-xs uppercase tracking-wide text-pmmute block mb-2">Full Name *</label>
+          <input id="bf-name" name="full_name" type="text" required autocomplete="name" placeholder="First and last name" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:border-pmsilver/50">
         </div>
         <div>
-          <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Phone *</label>
-          <input type="tel" required placeholder="Phone" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:border-pmsilver/50">
+          <label for="bf-phone" class="text-xs uppercase tracking-wide text-pmmute block mb-2">Phone *</label>
+          <input id="bf-phone" name="phone" type="tel" required autocomplete="tel" placeholder="Phone" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:border-pmsilver/50">
         </div>
       </div>
       <div>
-        <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Email *</label>
-        <input type="email" required placeholder="Email" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:border-pmsilver/50">
+        <label for="bf-email" class="text-xs uppercase tracking-wide text-pmmute block mb-2">Email *</label>
+        <input id="bf-email" name="email" type="email" required autocomplete="email" placeholder="Email" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:border-pmsilver/50">
       </div>
       <div class="grid sm:grid-cols-2 gap-5">
         <div>
-          <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Pickup Date *</label>
-          <input type="date" required class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:border-pmsilver/50">
+          <label for="bf-pickup" class="text-xs uppercase tracking-wide text-pmmute block mb-2">Pickup Date *</label>
+          <input id="bf-pickup" name="pickup_date" type="date" required class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:border-pmsilver/50">
         </div>
         <div>
-          <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Return Date *</label>
-          <input type="date" required class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:border-pmsilver/50">
+          <label for="bf-return" class="text-xs uppercase tracking-wide text-pmmute block mb-2">Return Date *</label>
+          <input id="bf-return" name="return_date" type="date" required class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:border-pmsilver/50">
         </div>
       </div>
       <div>
-        <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Vehicle</label>
-        <select class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:border-pmsilver/50">
-          <option>2012 Acura TL</option>
-          <option>Not sure yet / other</option>
+        <label for="bf-vehicle" class="text-xs uppercase tracking-wide text-pmmute block mb-2">Vehicle</label>
+        <select id="bf-vehicle" name="vehicle_name" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:border-pmsilver/50">
+          <option value="2012 Acura TL" data-slug="acura-tl">2012 Acura TL</option>
+          <option value="Not sure yet / other" data-slug="">Not sure yet / other</option>
         </select>
       </div>
       <div>
-        <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Additional Notes</label>
-        <textarea rows="3" placeholder="Anything else we should know?" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:border-pmsilver/50"></textarea>
+        <label for="bf-notes" class="text-xs uppercase tracking-wide text-pmmute block mb-2">Additional Notes</label>
+        <textarea id="bf-notes" name="notes" rows="3" placeholder="Anything else we should know?" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:border-pmsilver/50"></textarea>
       </div>
+
+      <!-- Spam honeypot: hidden from people, tempting to bots. Leave empty. -->
+      <div class="hidden" aria-hidden="true">
+        <label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
       <button type="submit" class="btn-primary w-full rounded-full py-3.5 font-display uppercase tracking-wide text-sm">Send Enquiry</button>
+      <p class="form-status text-sm text-center" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -202,7 +209,7 @@
 <section class="bg-pmbg2 border-y border-pmline py-20">
   <div class="max-w-7xl mx-auto px-5 md:px-8">
     <div class="rounded-2xl overflow-hidden border border-pmline relative h-80">
-      <img src="https://placehold.co/1600x600/141416/9b9ba3?text=Service+Area+Map+%E2%80%94+Atlanta+%7C+Maryland+%7C+DC+%7C+N.+Virginia" class="w-full h-full object-cover" alt="Prestige Motion service area map placeholder">
+      <img src="https://placehold.co/1600x600/141416/9b9ba3?text=Service+Area+Map+%7C+Metro+Atlanta" class="w-full h-full object-cover" alt="Prestige Motion Metro Atlanta service area map placeholder">
     </div>
     <p class="text-center text-pmmute text-xs mt-4">Interactive service-area map coming soon.</p>
   </div>
@@ -235,7 +242,7 @@
       <div>
         <h4 class="font-display uppercase text-sm tracking-wide mb-5">Service Area</h4>
         <ul class="space-y-3 text-sm text-pmmute">
-          <li>Atlanta, GA</li><li>Maryland</li><li>Washington, DC</li><li>Northern Virginia</li>
+          <li>Atlanta, GA</li><li>Metro Atlanta Area</li><li>More cities coming soon</li>
         </ul>
       </div>
       <div>

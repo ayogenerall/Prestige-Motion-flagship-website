@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prestige Motion | Premium Self-Service Car Rentals</title>
-<meta name="description" content="Reliable vehicles. Premium experience. Hassle-free rentals. Book online, verify remotely, and pick up your vehicle with a simple self-service process across Atlanta, Maryland, DC & Northern Virginia.">
+<meta name="description" content="Reliable vehicles. Premium experience. Hassle-free rentals. Book online, verify remotely, and pick up your vehicle with a simple self-service process across Metro Atlanta, Georgia.">
 <link rel="icon" type="image/png" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
@@ -179,7 +179,7 @@
     <div class="grain absolute inset-0"></div>
 
     <div class="relative h-full max-w-7xl mx-auto px-5 md:px-8 flex flex-col justify-center">
-      <p class="eyebrow font-display uppercase text-pmsilver text-xs md:text-sm mb-5">Atlanta &middot; Maryland &middot; Washington DC &middot; Northern Virginia</p>
+      <p class="eyebrow font-display uppercase text-pmsilver text-xs md:text-sm mb-5">Now Serving Metro Atlanta, Georgia</p>
       <h1 class="font-display uppercase text-4xl sm:text-5xl md:text-7xl leading-[1.02] tracking-tight max-w-3xl">
         Premium Car Rentals <span class="chrome-text">Without the Hassle</span>
       </h1>
@@ -193,7 +193,7 @@
     </div>
 
     <div class="hidden md:flex absolute bottom-8 left-5 md:left-8 right-5 md:right-8 items-center justify-between">
-      <p class="text-xs text-pmmute max-w-sm leading-6">Looking to rent in the DMV or Metro Atlanta? Prestige Motion has you covered with reliable, self-service rentals.</p>
+      <p class="text-xs text-pmmute max-w-sm leading-6">Looking to rent in Metro Atlanta? Prestige Motion has you covered with reliable, self-service rentals.</p>
       <a href="contact.html" class="flex items-center gap-2 text-xs bg-pmcard/80 border border-pmline rounded-full px-4 py-2.5 backdrop-blur hover:border-pmsilver/40 transition-colors">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         View Service Area
@@ -205,20 +205,20 @@
   <div class="bg-pmcard border-y border-pmline overflow-hidden">
     <div class="flex whitespace-nowrap py-4 marquee-track w-max">
       <div class="flex items-center gap-10 pr-10 font-display uppercase tracking-widest text-sm text-pmmute">
-        <span>Atlanta</span><span class="text-pmred">&#9670;</span>
-        <span>Maryland</span><span class="text-pmred">&#9670;</span>
-        <span>Washington DC</span><span class="text-pmred">&#9670;</span>
-        <span>Northern Virginia</span><span class="text-pmred">&#9670;</span>
+        <span>Metro Atlanta</span><span class="text-pmred">&#9670;</span>
+        <span>Free Delivery</span><span class="text-pmred">&#9670;</span>
+        <span>130 Free Miles Per Day</span><span class="text-pmred">&#9670;</span>
         <span>Fully Automated Booking</span><span class="text-pmred">&#9670;</span>
         <span>Self-Service Pickup</span><span class="text-pmred">&#9670;</span>
+        <span>Premium Vehicles</span><span class="text-pmred">&#9670;</span>
       </div>
       <div class="flex items-center gap-10 pr-10 font-display uppercase tracking-widest text-sm text-pmmute" aria-hidden="true">
-        <span>Atlanta</span><span class="text-pmred">&#9670;</span>
-        <span>Maryland</span><span class="text-pmred">&#9670;</span>
-        <span>Washington DC</span><span class="text-pmred">&#9670;</span>
-        <span>Northern Virginia</span><span class="text-pmred">&#9670;</span>
+        <span>Metro Atlanta</span><span class="text-pmred">&#9670;</span>
+        <span>Free Delivery</span><span class="text-pmred">&#9670;</span>
+        <span>130 Free Miles Per Day</span><span class="text-pmred">&#9670;</span>
         <span>Fully Automated Booking</span><span class="text-pmred">&#9670;</span>
         <span>Self-Service Pickup</span><span class="text-pmred">&#9670;</span>
+        <span>Premium Vehicles</span><span class="text-pmred">&#9670;</span>
       </div>
     </div>
   </div>
@@ -464,35 +464,42 @@
       </div>
     </div>
 
-    <form class="card-elevated rounded-2xl p-7 md:p-9 space-y-5">
+    <form id="bookingForm" data-page="index.html" class="card-elevated rounded-2xl p-7 md:p-9 space-y-5" novalidate>
       <div class="grid sm:grid-cols-2 gap-5">
         <div>
-          <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Full Name</label>
-          <input type="text" placeholder="Full Name" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-pmsilver/50">
+          <label for="hf-name" class="text-xs uppercase tracking-wide text-pmmute block mb-2">Full Name</label>
+          <input id="hf-name" name="full_name" type="text" required autocomplete="name" placeholder="First and last name" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-pmsilver/50">
         </div>
         <div>
-          <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Phone</label>
-          <input type="tel" placeholder="Phone" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-pmsilver/50">
+          <label for="hf-phone" class="text-xs uppercase tracking-wide text-pmmute block mb-2">Phone</label>
+          <input id="hf-phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-pmsilver/50">
         </div>
       </div>
       <div>
-        <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Email</label>
-        <input type="email" placeholder="Email" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-pmsilver/50">
+        <label for="hf-email" class="text-xs uppercase tracking-wide text-pmmute block mb-2">Email</label>
+        <input id="hf-email" name="email" type="email" required autocomplete="email" placeholder="Email" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-pmsilver/50">
       </div>
       <div class="grid sm:grid-cols-2 gap-5">
         <div>
-          <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Pickup Date</label>
-          <input type="date" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-pmsilver/50">
+          <label for="hf-pickup" class="text-xs uppercase tracking-wide text-pmmute block mb-2">Pickup Date</label>
+          <input id="hf-pickup" name="pickup_date" type="date" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-pmsilver/50">
         </div>
         <div>
-          <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Vehicle</label>
-          <select class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-pmsilver/50">
-            <option>2012 Acura TL</option>
-            <option>Other / Not Sure</option>
+          <label for="hf-vehicle" class="text-xs uppercase tracking-wide text-pmmute block mb-2">Vehicle</label>
+          <select id="hf-vehicle" name="vehicle_name" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-pmsilver/50">
+            <option value="2012 Acura TL" data-slug="acura-tl">2012 Acura TL</option>
+            <option value="Other / Not Sure" data-slug="">Other / Not Sure</option>
           </select>
         </div>
       </div>
+
+      <!-- Spam honeypot: hidden from people, tempting to bots. Leave empty. -->
+      <div class="hidden" aria-hidden="true">
+        <label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
       <button type="submit" class="btn-primary w-full rounded-full py-3.5 font-display uppercase tracking-wide text-sm">Send Enquiry</button>
+      <p class="form-status text-sm text-center" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -534,9 +541,8 @@
         <h4 class="font-display uppercase text-sm tracking-wide mb-5">Service Area</h4>
         <ul class="space-y-3 text-sm text-pmmute">
           <li>Atlanta, GA</li>
-          <li>Maryland</li>
-          <li>Washington, DC</li>
-          <li>Northern Virginia</li>
+          <li>Metro Atlanta Area</li>
+          <li>More cities coming soon</li>
         </ul>
       </div>
 
