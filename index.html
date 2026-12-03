@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prestige Motion | Premium Self-Service Car Rentals</title>
+<meta name="description" content="Reliable vehicles. Premium experience. Hassle-free rentals. Book online, verify remotely, and pick up your vehicle with a simple self-service process across Atlanta, Maryland, DC & Northern Virginia.">
+<link rel="icon" type="image/png" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          pmbg: '#0a0a0b',
+          pmbg2: '#131315',
+          pmcard: '#19191c',
+          pmcard2: '#202024',
+          pmline: 'rgba(255,255,255,0.08)',
+          pmwhite: '#f3f3f1',
+          pmmute: '#9b9ba3',
+          pmsilver: '#c7cbd3',
+          pmred: '#d81e2c',
+          pmreddark: '#a8141f',
+        },
+        fontFamily: {
+          display: ['Oswald', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+        },
+        boxShadow: {
+          card: '0 20px 40px -18px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.04)',
+          redglow: '0 12px 30px -8px rgba(216,30,44,0.45)',
+          silverglow: '0 0 0 1px rgba(199,203,211,0.25)',
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { background-color: #0a0a0b; }
+
+  .grain::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+
+  .chrome-text {
+    background: linear-gradient(180deg, #ffffff 0%, #cfd3da 35%, #8b8f98 55%, #dfe2e7 75%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.28em;
+  }
+
+  .btn-primary {
+    background-color: #d81e2c;
+    color: #fff;
+    box-shadow: 0 12px 30px -8px rgba(216,30,44,0.45);
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .25s ease, box-shadow .35s ease;
+  }
+  .btn-primary:hover { background-color: #b3141f; transform: translateY(-2px); box-shadow: 0 16px 34px -6px rgba(216,30,44,0.6); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:focus-visible { outline: 2px solid #d81e2c; outline-offset: 3px; }
+
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #f3f3f1;
+    transition: border-color .3s ease, background-color .3s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.6); background-color: rgba(255,255,255,0.06); transform: translateY(-2px); }
+  .btn-outline:focus-visible { outline: 2px solid #c7cbd3; outline-offset: 3px; }
+
+  .nav-link { position: relative; color: #d7d7d9; transition: color .25s ease; }
+  .nav-link::after {
+    content: ""; position: absolute; left:0; right:0; bottom:-6px; height:1px;
+    background: #d81e2c; transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+  }
+  .nav-link:hover { color: #ffffff; }
+  .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+  .nav-link.active { color: #ffffff; }
+
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-track { animation: marquee 28s linear infinite; }
+
+  .card-elevated {
+    background: #19191c;
+    border: 1px solid rgba(255,255,255,0.07);
+    box-shadow: 0 20px 40px -18px rgba(0,0,0,0.7);
+    transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease, border-color .4s ease;
+  }
+  .card-elevated:hover { transform: translateY(-6px); border-color: rgba(199,203,211,0.35); box-shadow: 0 28px 50px -16px rgba(0,0,0,0.8); }
+
+  .img-treat { position: relative; overflow: hidden; }
+  .img-treat img { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .img-treat:hover img { transform: scale(1.06); }
+  .img-treat::after {
+    content: ""; position: absolute; inset:0;
+    background: linear-gradient(to top, rgba(10,10,11,0.85), rgba(10,10,11,0.05) 55%);
+  }
+
+  #mobileMenu { transition: max-height .4s ease, opacity .3s ease; }
+
+  .watermark {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.06);
+  }
+</style>
+</head>
+<body class="bg-pmbg text-pmwhite font-body antialiased">
+
+<!-- NAV -->
+<header class="fixed top-0 inset-x-0 z-50 bg-pmbg/90 backdrop-blur border-b border-pmline">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-20">
+    <a href="index.html" class="flex items-center gap-3 shrink-0">
+      <img src="assets/img/pm-logo-full.png" alt="Prestige Motion Car Rentals" class="h-14 w-auto">
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-9 font-display text-sm uppercase tracking-widest">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="fleet.html" class="nav-link">Fleet</a>
+      <a href="how-it-works.html" class="nav-link">How It Works</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="faq.html" class="nav-link">FAQ</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="tel:+16789024553" class="btn-outline rounded-full px-5 py-2.5 text-sm font-medium flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        (678) 902-4553
+      </a>
+      <a href="fleet.html" class="btn-primary rounded-full px-6 py-2.5 text-sm font-semibold font-display uppercase tracking-wide">Rent Now</a>
+    </div>
+
+    <button id="menuBtn" class="lg:hidden text-pmwhite" aria-label="Toggle menu" aria-expanded="false">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+
+  <div id="mobileMenu" class="lg:hidden overflow-hidden max-h-0 opacity-0 border-t border-pmline">
+    <div class="px-5 py-6 flex flex-col gap-5 font-display uppercase tracking-widest text-sm bg-pmbg">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="fleet.html" class="nav-link">Fleet</a>
+      <a href="how-it-works.html" class="nav-link">How It Works</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="faq.html" class="nav-link">FAQ</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <div class="flex flex-col gap-3 pt-3">
+        <a href="tel:+16789024553" class="btn-outline rounded-full px-5 py-3 text-center text-sm">(678) 902-4553</a>
+        <a href="fleet.html" class="btn-primary rounded-full px-5 py-3 text-center text-sm font-semibold">Rent Now</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative pt-20">
+  <div class="relative h-[92vh] min-h-[620px] w-full overflow-hidden">
+    <img src="assets/img/fleet/acura-tl-front-hero.jpg" alt="2012 Acura TL, the Prestige Motion rental vehicle available now" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-pmbg via-pmbg/50 to-pmbg/10"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-pmbg/70 via-transparent to-pmbg/40"></div>
+    <div class="grain absolute inset-0"></div>
+
+    <div class="relative h-full max-w-7xl mx-auto px-5 md:px-8 flex flex-col justify-center">
+      <p class="eyebrow font-display uppercase text-pmsilver text-xs md:text-sm mb-5">Atlanta &middot; Maryland &middot; Washington DC &middot; Northern Virginia</p>
+      <h1 class="font-display uppercase text-4xl sm:text-5xl md:text-7xl leading-[1.02] tracking-tight max-w-3xl">
+        Premium Car Rentals <span class="chrome-text">Without the Hassle</span>
+      </h1>
+      <p class="mt-6 text-pmmute text-base md:text-lg max-w-xl leading-7">
+        Book online, verify remotely, and pick up your vehicle with a simple self-service process. No counters. No waiting. Just drive.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-4">
+        <a href="fleet.html" class="btn-primary rounded-full px-8 py-4 font-display uppercase tracking-wide text-sm">Rent a Vehicle &rarr;</a>
+        <a href="fleet.html" class="btn-outline rounded-full px-8 py-4 font-display uppercase tracking-wide text-sm">View Fleet</a>
+      </div>
+    </div>
+
+    <div class="hidden md:flex absolute bottom-8 left-5 md:left-8 right-5 md:right-8 items-center justify-between">
+      <p class="text-xs text-pmmute max-w-sm leading-6">Looking to rent in the DMV or Metro Atlanta? Prestige Motion has you covered with reliable, self-service rentals.</p>
+      <a href="contact.html" class="flex items-center gap-2 text-xs bg-pmcard/80 border border-pmline rounded-full px-4 py-2.5 backdrop-blur hover:border-pmsilver/40 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        View Service Area
+      </a>
+    </div>
+  </div>
+
+  <!-- SERVICE AREA MARQUEE -->
+  <div class="bg-pmcard border-y border-pmline overflow-hidden">
+    <div class="flex whitespace-nowrap py-4 marquee-track w-max">
+      <div class="flex items-center gap-10 pr-10 font-display uppercase tracking-widest text-sm text-pmmute">
+        <span>Atlanta</span><span class="text-pmred">&#9670;</span>
+        <span>Maryland</span><span class="text-pmred">&#9670;</span>
+        <span>Washington DC</span><span class="text-pmred">&#9670;</span>
+        <span>Northern Virginia</span><span class="text-pmred">&#9670;</span>
+        <span>Fully Automated Booking</span><span class="text-pmred">&#9670;</span>
+        <span>Self-Service Pickup</span><span class="text-pmred">&#9670;</span>
+      </div>
+      <div class="flex items-center gap-10 pr-10 font-display uppercase tracking-widest text-sm text-pmmute" aria-hidden="true">
+        <span>Atlanta</span><span class="text-pmred">&#9670;</span>
+        <span>Maryland</span><span class="text-pmred">&#9670;</span>
+        <span>Washington DC</span><span class="text-pmred">&#9670;</span>
+        <span>Northern Virginia</span><span class="text-pmred">&#9670;</span>
+        <span>Fully Automated Booking</span><span class="text-pmred">&#9670;</span>
+        <span>Self-Service Pickup</span><span class="text-pmred">&#9670;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROP -->
+<section class="bg-pmbg py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-14 items-center">
+    <div>
+      <p class="eyebrow font-display uppercase text-pmred text-xs mb-4">Why Prestige Motion</p>
+      <h2 class="font-display uppercase text-3xl md:text-5xl leading-tight mb-6">
+        A Rental Company Built Around <span class="chrome-text">Automation</span>
+      </h2>
+      <p class="text-pmmute leading-7 mb-5">
+        Prestige Motion is a self-service vehicle rental company designed for the way people actually travel today. Book your vehicle online, upload your documents digitally, and complete verification remotely. No rental counter, no lines, no waiting on staff.
+      </p>
+      <p class="text-pmmute leading-7 mb-8">
+        Once approved, you'll receive automatic access instructions and pick up your vehicle through a secure self check-in. Extend your rental digitally, and return your vehicle without ever needing to interact with staff in person.
+      </p>
+      <a href="how-it-works.html" class="btn-outline inline-flex rounded-full px-7 py-3.5 font-display uppercase tracking-wide text-sm">See How It Works &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div class="img-treat rounded-2xl overflow-hidden shadow-card col-span-2 h-56">
+        <img src="https://placehold.co/900x500/141416/9b9ba3?text=Self+Check-In+Access" class="w-full h-full object-cover" alt="Self check-in vehicle access">
+      </div>
+      <div class="img-treat rounded-2xl overflow-hidden shadow-card h-48">
+        <img src="https://placehold.co/450x400/17171a/9b9ba3?text=Digital+Verification" class="w-full h-full object-cover" alt="Digital document verification">
+      </div>
+      <div class="img-treat rounded-2xl overflow-hidden shadow-card h-48">
+        <img src="https://placehold.co/450x400/17171a/9b9ba3?text=Automated+Updates" class="w-full h-full object-cover" alt="Automated rental updates">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET PREVIEW -->
+<section class="bg-pmbg2 py-24 md:py-32 border-y border-pmline">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-12">
+      <div>
+        <p class="eyebrow font-display uppercase text-pmred text-xs mb-4">The Fleet</p>
+        <h2 class="font-display uppercase text-3xl md:text-5xl leading-tight">Choose Your Vehicle</h2>
+      </div>
+      <a href="fleet.html" class="btn-outline rounded-full px-6 py-3 font-display uppercase tracking-wide text-sm">View All &rarr;</a>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Live vehicle -->
+      <div class="card-elevated rounded-2xl overflow-hidden">
+        <button type="button" class="vehicle-photos-trigger img-treat h-48 relative block w-full text-left" data-vehicle="acura-tl" aria-label="View all photos of the 2012 Acura TL">
+          <img src="assets/img/fleet/acura-tl/1.jpg" class="w-full h-full object-cover" alt="2012 Acura TL rental sedan, front three-quarter view">
+          <span class="absolute top-3 left-3 z-10 bg-pmred text-white text-[11px] font-display uppercase tracking-wide px-3 py-1 rounded-full">Available Now</span>
+        </button>
+        <div class="p-5">
+          <h3 class="font-display uppercase text-lg mb-1">2012 Acura TL</h3>
+          <p class="text-pmmute text-xs mb-4">Luxury Sedan &middot; Business &amp; Leisure</p>
+          <div class="flex items-baseline justify-between mb-1">
+            <span class="text-2xl font-display">$75<span class="text-sm text-pmmute">/day</span></span>
+            <span class="text-xs text-pmmute">$555/week</span>
+          </div>
+          <p class="text-xs text-pmmute mb-4">$85/day weekends (Fri&ndash;Sun) &middot; 2-Day Min</p>
+          <button type="button" class="vehicle-photos-trigger btn-primary block w-full text-center rounded-full py-2.5 text-sm font-display uppercase tracking-wide" data-vehicle="acura-tl">More Info</button>
+        </div>
+      </div>
+
+      <!-- Coming soon x3 -->
+      <div class="card-elevated rounded-2xl overflow-hidden opacity-70">
+        <div class="img-treat h-48 relative">
+          <img src="https://placehold.co/600x400/151517/6f6f76?text=SUV" class="w-full h-full object-cover grayscale" alt="Upcoming SUV category">
+          <span class="absolute top-3 left-3 z-10 bg-pmcard2 border border-pmline text-pmsilver text-[11px] font-display uppercase tracking-wide px-3 py-1 rounded-full">Coming Soon</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display uppercase text-lg mb-1">SUV Collection</h3>
+          <p class="text-pmmute text-xs mb-4">Space &middot; Comfort &middot; Capability</p>
+          <div class="flex items-baseline justify-between mb-4">
+            <span class="text-lg font-display text-pmmute">Coming Soon</span>
+          </div>
+          <a href="contact.html" class="btn-outline block text-center rounded-full py-2.5 text-sm font-display uppercase tracking-wide">Get Notified</a>
+        </div>
+      </div>
+
+      <div class="card-elevated rounded-2xl overflow-hidden opacity-70">
+        <div class="img-treat h-48 relative">
+          <img src="https://placehold.co/600x400/151517/6f6f76?text=Luxury" class="w-full h-full object-cover grayscale" alt="Upcoming luxury vehicle category">
+          <span class="absolute top-3 left-3 z-10 bg-pmcard2 border border-pmline text-pmsilver text-[11px] font-display uppercase tracking-wide px-3 py-1 rounded-full">Coming Soon</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display uppercase text-lg mb-1">Luxury Collection</h3>
+          <p class="text-pmmute text-xs mb-4">Elevated &middot; Premium &middot; Refined</p>
+          <div class="flex items-baseline justify-between mb-4">
+            <span class="text-lg font-display text-pmmute">Coming Soon</span>
+          </div>
+          <a href="contact.html" class="btn-outline block text-center rounded-full py-2.5 text-sm font-display uppercase tracking-wide">Get Notified</a>
+        </div>
+      </div>
+
+      <div class="card-elevated rounded-2xl overflow-hidden opacity-70">
+        <div class="img-treat h-48 relative">
+          <img src="https://placehold.co/600x400/151517/6f6f76?text=Vans" class="w-full h-full object-cover grayscale" alt="Upcoming van category">
+          <span class="absolute top-3 left-3 z-10 bg-pmcard2 border border-pmline text-pmsilver text-[11px] font-display uppercase tracking-wide px-3 py-1 rounded-full">Coming Soon</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display uppercase text-lg mb-1">Cargo &amp; Passenger Vans</h3>
+          <p class="text-pmmute text-xs mb-4">Moving &middot; Business &middot; Groups</p>
+          <div class="flex items-baseline justify-between mb-4">
+            <span class="text-lg font-display text-pmmute">Coming Soon</span>
+          </div>
+          <a href="contact.html" class="btn-outline block text-center rounded-full py-2.5 text-sm font-display uppercase tracking-wide">Get Notified</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS PREVIEW -->
+<section class="bg-pmbg py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <p class="eyebrow font-display uppercase text-pmred text-xs mb-4">The Process</p>
+      <h2 class="font-display uppercase text-3xl md:text-5xl leading-tight">How It Works</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-6 gap-6">
+      <div class="text-center">
+        <div class="w-14 h-14 mx-auto rounded-full border border-pmline flex items-center justify-center font-display text-lg mb-4">01</div>
+        <h3 class="font-display uppercase text-sm mb-2">Choose</h3>
+        <p class="text-pmmute text-xs leading-6">Select your vehicle and rental dates online.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 mx-auto rounded-full border border-pmline flex items-center justify-center font-display text-lg mb-4">02</div>
+        <h3 class="font-display uppercase text-sm mb-2">Upload</h3>
+        <p class="text-pmmute text-xs leading-6">Submit your license and insurance digitally.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 mx-auto rounded-full border border-pmline flex items-center justify-center font-display text-lg mb-4">03</div>
+        <h3 class="font-display uppercase text-sm mb-2">Get Approved</h3>
+        <p class="text-pmmute text-xs leading-6">Receive confirmation and pickup instructions.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 mx-auto rounded-full border border-pmline flex items-center justify-center font-display text-lg mb-4">04</div>
+        <h3 class="font-display uppercase text-sm mb-2">Pick Up</h3>
+        <p class="text-pmmute text-xs leading-6">Self check-in with your secure access code.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 mx-auto rounded-full border border-pmline flex items-center justify-center font-display text-lg mb-4">05</div>
+        <h3 class="font-display uppercase text-sm mb-2">Enjoy</h3>
+        <p class="text-pmmute text-xs leading-6">Drive worry-free, extend anytime you need.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 mx-auto rounded-full border border-pmline flex items-center justify-center font-display text-lg mb-4">06</div>
+        <h3 class="font-display uppercase text-sm mb-2">Return</h3>
+        <p class="text-pmmute text-xs leading-6">Drop off, upload photos, and you're done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="relative py-28 md:py-36 overflow-hidden">
+  <img src="https://placehold.co/1920x1000/0c0c0d/222226?text=Prestige+Motion" class="absolute inset-0 w-full h-full object-cover" alt="Prestige Motion vehicle background">
+  <div class="absolute inset-0 bg-pmbg/85"></div>
+  <div class="grain absolute inset-0"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 md:px-8">
+    <p class="eyebrow font-display uppercase text-pmred text-xs mb-4">Why Choose Us</p>
+    <h2 class="font-display uppercase text-3xl md:text-5xl leading-tight max-w-2xl mb-14">
+      Reliable Vehicles. <span class="chrome-text">Premium Experience.</span> Hassle-Free Rentals.
+    </h2>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="card-elevated rounded-2xl p-7">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 mb-5 text-pmred" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v2"/></svg>
+        <h3 class="font-display uppercase text-lg mb-2">Self-Service Pickup</h3>
+        <p class="text-pmmute text-sm leading-6">No rental desk, no lines. Access your vehicle on your own schedule.</p>
+      </div>
+      <div class="card-elevated rounded-2xl p-7">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 mb-5 text-pmred" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <h3 class="font-display uppercase text-lg mb-2">Fast Approvals</h3>
+        <p class="text-pmmute text-sm leading-6">Automated verification means you're on the road faster than any counter.</p>
+      </div>
+      <div class="card-elevated rounded-2xl p-7">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 mb-5 text-pmred" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m-6 4h6m-6 4h4M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg>
+        <h3 class="font-display uppercase text-lg mb-2">Transparent Pricing</h3>
+        <p class="text-pmmute text-sm leading-6">Daily and weekly rates, clearly listed. No surprise fees at pickup.</p>
+      </div>
+      <div class="card-elevated rounded-2xl p-7">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 mb-5 text-pmred" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <h3 class="font-display uppercase text-lg mb-2">Premium Vehicles</h3>
+        <p class="text-pmmute text-sm leading-6">Comfortable, well-maintained vehicles built for business and leisure.</p>
+      </div>
+      <div class="card-elevated rounded-2xl p-7">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 mb-5 text-pmred" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <h3 class="font-display uppercase text-lg mb-2">Flexible Rentals</h3>
+        <p class="text-pmmute text-sm leading-6">Extend your rental digitally whenever your plans change.</p>
+      </div>
+      <div class="card-elevated rounded-2xl p-7">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 mb-5 text-pmred" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4-.8L3 20l1.3-3.9A7.94 7.94 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        <h3 class="font-display uppercase text-lg mb-2">Automated Support</h3>
+        <p class="text-pmmute text-sm leading-6">Reminders, updates and answers sent automatically, whenever you need them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="bg-pmcard border-y border-pmline py-10">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div>
+      <p class="font-display uppercase text-sm md:text-base tracking-wide">Fully Insured</p>
+    </div>
+    <div>
+      <p class="font-display uppercase text-sm md:text-base tracking-wide">No Hidden Fees</p>
+    </div>
+    <div>
+      <p class="font-display uppercase text-sm md:text-base tracking-wide">Digital Verification</p>
+    </div>
+    <div>
+      <p class="font-display uppercase text-sm md:text-base tracking-wide">Remote Support</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="bg-pmbg py-24 md:py-28">
+  <div class="max-w-5xl mx-auto px-5 md:px-8 text-center">
+    <h2 class="font-display uppercase text-3xl md:text-5xl leading-tight mb-6">Buckle Up. <span class="chrome-text">Your Ride Is a Click Away</span></h2>
+    <p class="text-pmmute mb-9 max-w-xl mx-auto leading-7">Reserve your vehicle in minutes and skip the rental counter entirely.</p>
+    <a href="fleet.html" class="btn-primary inline-flex rounded-full px-9 py-4 font-display uppercase tracking-wide text-sm">Rent a Vehicle &rarr;</a>
+  </div>
+</section>
+
+<!-- CONTACT TEASER -->
+<section class="bg-pmbg2 border-t border-pmline py-24 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-12">
+    <div>
+      <p class="eyebrow font-display uppercase text-pmred text-xs mb-4">Get In Touch</p>
+      <h2 class="font-display uppercase text-3xl md:text-4xl leading-tight mb-5">Start Your Booking</h2>
+      <p class="text-pmmute leading-7 mb-8 max-w-md">Fill in your details below and we'll confirm your reservation, verify your documents, and send your self check-in instructions.</p>
+      <div class="space-y-4 text-sm">
+        <div class="flex items-center gap-3 text-pmmute"><span class="text-pmred">&#9679;</span>(678) 902-4553</div>
+        <div class="flex items-center gap-3 text-pmmute"><span class="text-pmred">&#9679;</span>prestigemotionauto@gmail.com</div>
+      </div>
+    </div>
+
+    <form class="card-elevated rounded-2xl p-7 md:p-9 space-y-5">
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Full Name</label>
+          <input type="text" placeholder="Full Name" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-pmsilver/50">
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Phone</label>
+          <input type="tel" placeholder="Phone" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-pmsilver/50">
+        </div>
+      </div>
+      <div>
+        <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Email</label>
+        <input type="email" placeholder="Email" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-pmsilver/50">
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Pickup Date</label>
+          <input type="date" class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-pmsilver/50">
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-wide text-pmmute block mb-2">Vehicle</label>
+          <select class="w-full bg-pmbg border border-pmline rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-pmsilver/50">
+            <option>2012 Acura TL</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary w-full rounded-full py-3.5 font-display uppercase tracking-wide text-sm">Send Enquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-pmbg border-t border-pmline pt-20 pb-8 overflow-hidden">
+  <p class="watermark absolute -bottom-6 left-1/2 -translate-x-1/2 text-[16vw] leading-none whitespace-nowrap select-none pointer-events-none">PRESTIGE MOTION</p>
+
+  <div class="relative max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-14">
+      <div>
+        <img src="assets/img/pm-logo-on-black.png" alt="Prestige Motion" class="h-16 w-auto mb-5">
+        <p class="text-pmmute text-sm leading-6 mb-5">Reliable vehicles. Premium experience. Hassle-free rentals.</p>
+        <div class="flex gap-3">
+          <a href="https://www.instagram.com/prestige.motion?utm_source=qr" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-pmline flex items-center justify-center hover:border-pmsilver/50 transition-colors" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-full border border-pmline flex items-center justify-center hover:border-pmsilver/50 transition-colors" aria-label="Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 9h3V5h-3a4 4 0 00-4 4v2H7v4h3v7h4v-7h3l1-4h-4V9a1 1 0 011-1z"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-full border border-pmline flex items-center justify-center hover:border-pmsilver/50 transition-colors" aria-label="TikTok">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 4v10.5a3.5 3.5 0 11-3.5-3.5c.2 0 .3 0 .5.03V8a6.5 6.5 0 106.5 6.5V8.2A6.9 6.9 0 0021 9V6a5 5 0 01-4-2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-display uppercase text-sm tracking-wide mb-5">Quick Links</h4>
+        <ul class="space-y-3 text-sm text-pmmute">
+          <li><a href="index.html" class="hover:text-pmwhite transition-colors">Home</a></li>
+          <li><a href="fleet.html" class="hover:text-pmwhite transition-colors">Fleet</a></li>
+          <li><a href="how-it-works.html" class="hover:text-pmwhite transition-colors">How It Works</a></li>
+          <li><a href="about.html" class="hover:text-pmwhite transition-colors">About</a></li>
+          <li><a href="faq.html" class="hover:text-pmwhite transition-colors">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-display uppercase text-sm tracking-wide mb-5">Service Area</h4>
+        <ul class="space-y-3 text-sm text-pmmute">
+          <li>Atlanta, GA</li>
+          <li>Maryland</li>
+          <li>Washington, DC</li>
+          <li>Northern Virginia</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-display uppercase text-sm tracking-wide mb-5">Contact Us</h4>
+        <ul class="space-y-3 text-sm text-pmmute">
+          <li>(678) 902-4553</li>
+          <li>prestigemotionauto@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-3 mb-8">
+      <span class="px-3 py-1.5 rounded border border-pmline text-xs text-pmmute">VISA</span>
+      <span class="px-3 py-1.5 rounded border border-pmline text-xs text-pmmute">MASTERCARD</span>
+      <span class="px-3 py-1.5 rounded border border-pmline text-xs text-pmmute">AMEX</span>
+      <span class="px-3 py-1.5 rounded border border-pmline text-xs text-pmmute">PAYPAL</span>
+    </div>
+
+    <div class="border-t border-pmline pt-6 flex flex-col sm:flex-row justify-between gap-4 text-xs text-pmmute">
+      <p>&copy; 2026 Prestige Motion. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-pmwhite transition-colors">Terms &amp; Conditions</a>
+        <a href="#" class="hover:text-pmwhite transition-colors">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     VEHICLE PHOTO + DETAILS MODAL (reusable component)
+     To add a new vehicle: drop up to 7 photos in assets/img/fleet/<slug>/1.jpg…7.jpg,
+     then copy a vehicle entry in the `vehicles` object in the script below and
+     add a trigger button with data-vehicle="<slug>" on its card + image.
+     ============================================================ -->
+<div id="vehicleModal" class="fixed inset-0 z-[100] hidden">
+  <div class="absolute inset-0 bg-black/85 backdrop-blur-sm" data-modal-close></div>
+  <div class="relative h-full w-full flex items-start sm:items-center justify-center overflow-y-auto p-0 sm:p-6">
+    <div class="relative bg-pmcard w-full sm:max-w-4xl sm:rounded-2xl border border-pmline overflow-hidden my-auto">
+      <button type="button" data-modal-close aria-label="Close" class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-pmbg/80 border border-pmline flex items-center justify-center hover:border-pmsilver/50 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="relative bg-black h-64 sm:h-[26rem] overflow-hidden">
+        <div id="modalTrack" class="flex h-full transition-transform duration-400 ease-out"></div>
+
+        <button type="button" id="modalPrev" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-pmbg/70 border border-pmline flex items-center justify-center hover:border-pmsilver/50 hover:bg-pmbg/90 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button type="button" id="modalNext" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-pmbg/70 border border-pmline flex items-center justify-center hover:border-pmsilver/50 hover:bg-pmbg/90 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <div id="modalCounter" class="absolute bottom-4 right-4 z-20 text-xs font-display uppercase tracking-wide bg-pmbg/70 border border-pmline rounded-full px-3 py-1.5"></div>
+        <div id="modalDots" class="absolute bottom-4 left-4 z-20 flex gap-1.5"></div>
+      </div>
+
+      <div class="p-6 sm:p-8 max-h-[45vh] sm:max-h-none overflow-y-auto">
+        <div class="flex items-start justify-between gap-4 mb-2">
+          <h3 id="modalTitle" class="font-display uppercase text-2xl sm:text-3xl"></h3>
+          <span id="modalStatus" class="shrink-0 bg-pmred text-white text-[11px] font-display uppercase px-3 py-1 rounded-full"></span>
+        </div>
+        <p id="modalDesc" class="text-pmmute text-sm leading-6 mb-6"></p>
+
+        <div class="grid sm:grid-cols-2 gap-6 mb-6">
+          <div>
+            <h4 class="font-display uppercase text-xs tracking-widest text-pmsilver mb-3">Best Features</h4>
+            <ul id="modalFeatures" class="space-y-2 text-sm text-pmmute"></ul>
+          </div>
+          <div>
+            <h4 class="font-display uppercase text-xs tracking-widest text-pmsilver mb-3">Rental Terms</h4>
+            <ul id="modalTerms" class="space-y-2 text-sm text-pmmute"></ul>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-end justify-between gap-4 border-t border-pmline pt-6">
+          <div>
+            <div id="modalPricing" class="flex items-baseline gap-4"></div>
+            <p id="modalWeekend" class="text-xs text-pmmute mt-1"></p>
+          </div>
+          <a id="modalBookBtn" href="contact.html" class="btn-primary rounded-full px-7 py-3 font-display uppercase tracking-wide text-sm">Book This Vehicle</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  // VEHICLE DATA: copy this object for every new car you add.
+  // images: up to 7 paths, shown in the photo slider in that order.
+  // terms.freeDelivery: true/false. deposit/freeMilesPerDay: numbers.
+  // ============================================================
+  const vehicles = {
+    'acura-tl': {
+      name: '2012 Acura TL',
+      status: 'Available Now',
+      category: 'Luxury Sedan',
+      images: [
+        'assets/img/fleet/acura-tl/1.jpg',
+        'assets/img/fleet/acura-tl/2.jpg',
+        'assets/img/fleet/acura-tl/3.jpg',
+        'assets/img/fleet/acura-tl/4.jpg',
+        'assets/img/fleet/acura-tl/5.jpg',
+        'assets/img/fleet/acura-tl/6.jpg',
+        'assets/img/fleet/acura-tl/7.jpg',
+      ],
+      description: 'Luxury without the luxury price. A comfortable, reliable sedan suited for business travel, airport pickup, and everyday driving.',
+      features: [
+        'Smooth V6 engine with confident highway power',
+        'Heated leather seating',
+        'Power sunroof',
+        'Premium Bluetooth &amp; audio system',
+        'Spacious, comfortable back seat',
+        'Clean, well-maintained inside and out',
+      ],
+      terms: {
+        minDays: 2,
+        freeDelivery: true,
+        freeMilesPerDay: 130,
+        deposit: 160,
+      },
+      pricing: { day: 75, week: 555, weekend: 85 },
+    },
+    // Add the next vehicle here, e.g.:
+    // 'vehicle-slug': {
+    //   name: '', status: 'Available Now', category: '',
+    //   images: ['assets/img/fleet/vehicle-slug/1.jpg', ...up to 7],
+    //   description: '', features: ['', ''],
+    //   terms: { minDays: 2, freeDelivery: true, freeMilesPerDay: 130, deposit: 160 },
+    //   pricing: { day: 0, week: 0, weekend: 0 },
+    // },
+  };
+
+  const modal = document.getElementById('vehicleModal');
+  const modalTrack = document.getElementById('modalTrack');
+  const modalPrevBtn = document.getElementById('modalPrev');
+  const modalNextBtn = document.getElementById('modalNext');
+  const modalCounter = document.getElementById('modalCounter');
+  const modalDots = document.getElementById('modalDots');
+  let currentSlide = 0;
+  let currentImages = [];
+
+  function renderSlide() {
+    modalTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+    modalCounter.textContent = `${currentSlide + 1} / ${currentImages.length}`;
+    modalDots.querySelectorAll('button').forEach((d, i) => {
+      d.classList.toggle('bg-pmred', i === currentSlide);
+      d.classList.toggle('bg-pmline', i !== currentSlide);
+    });
+  }
+
+  function openVehicleModal(slug) {
+    const v = vehicles[slug];
+    if (!v) return;
+
+    currentImages = v.images;
+    currentSlide = 0;
+
+    modalTrack.innerHTML = v.images.map(src =>
+      `<div class="shrink-0 w-full h-full"><img src="${src}" class="w-full h-full object-cover" alt="${v.name} photo"></div>`
+    ).join('');
+
+    modalDots.innerHTML = v.images.map((_, i) =>
+      `<button type="button" class="w-1.5 h-1.5 rounded-full ${i === 0 ? 'bg-pmred' : 'bg-pmline'}" aria-label="Go to photo ${i + 1}"></button>`
+    ).join('');
+    modalDots.querySelectorAll('button').forEach((d, i) => d.addEventListener('click', () => { currentSlide = i; renderSlide(); }));
+
+    document.getElementById('modalTitle').textContent = v.name;
+    document.getElementById('modalStatus').textContent = v.status;
+    document.getElementById('modalDesc').textContent = v.description;
+
+    document.getElementById('modalFeatures').innerHTML = v.features.map(f =>
+      `<li class="flex items-start gap-2"><span class="text-pmred mt-0.5">&#10003;</span><span>${f}</span></li>`
+    ).join('');
+
+    const t = v.terms;
+    document.getElementById('modalTerms').innerHTML = `
+      <li class="flex items-start gap-2"><span class="text-pmred mt-0.5">&#9679;</span><span>${t.minDays} Day Minimum Rental Duration Required</span></li>
+      <li class="flex items-start gap-2"><span class="text-pmred mt-0.5">&#9679;</span><span>${t.freeDelivery ? 'Free Delivery' : 'Delivery Available on Request'}</span></li>
+      <li class="flex items-start gap-2"><span class="text-pmred mt-0.5">&#9679;</span><span>${t.freeMilesPerDay} Free Miles Per Day</span></li>
+      <li class="flex items-start gap-2"><span class="text-pmred mt-0.5">&#9679;</span><span>Refundable Accidental Security Deposit $${t.deposit}</span></li>
+    `;
+
+    document.getElementById('modalPricing').innerHTML = `
+      <span class="text-3xl font-display">$${v.pricing.day}<span class="text-sm text-pmmute">/day</span></span>
+      <span class="text-sm text-pmmute">$${v.pricing.week}/week</span>
+    `;
+    document.getElementById('modalWeekend').textContent = `$${v.pricing.weekend}/day on weekends (Friday – Sunday)`;
+
+    renderSlide();
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeVehicleModal() {
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-vehicle]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      openVehicleModal(el.getAttribute('data-vehicle'));
+    });
+  });
+
+  document.querySelectorAll('[data-modal-close]').forEach(el => el.addEventListener('click', closeVehicleModal));
+
+  modalPrevBtn.addEventListener('click', () => { currentSlide = (currentSlide - 1 + currentImages.length) % currentImages.length; renderSlide(); });
+  modalNextBtn.addEventListener('click', () => { currentSlide = (currentSlide + 1) % currentImages.length; renderSlide(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (modal.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeVehicleModal();
+    if (e.key === 'ArrowLeft') modalPrevBtn.click();
+    if (e.key === 'ArrowRight') modalNextBtn.click();
+  });
+</script>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  let open = false;
+  menuBtn.addEventListener('click', () => {
+    open = !open;
+    menuBtn.setAttribute('aria-expanded', open);
+    mobileMenu.style.maxHeight = open ? mobileMenu.scrollHeight + 'px' : '0px';
+    mobileMenu.style.opacity = open ? '1' : '0';
+  });
+</script>
+
+</body>
+</html>

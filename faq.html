@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ | Prestige Motion Car Rentals</title>
+<meta name="description" content="Answers to common questions about Prestige Motion's self-service car rentals, including documents, deposits, extensions, insurance, age requirements, and service area.">
+<link rel="icon" type="image/png" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          pmbg: '#0a0a0b', pmbg2: '#131315', pmcard: '#19191c', pmcard2: '#202024',
+          pmline: 'rgba(255,255,255,0.08)', pmwhite: '#f3f3f1', pmmute: '#9b9ba3',
+          pmsilver: '#c7cbd3', pmred: '#d81e2c', pmreddark: '#a8141f',
+        },
+        fontFamily: { display: ['Oswald', 'sans-serif'], body: ['Inter', 'sans-serif'] },
+        boxShadow: { card: '0 20px 40px -18px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.04)' },
+      },
+    },
+  };
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  .grain::before { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"); pointer-events: none; mix-blend-mode: overlay; }
+  .chrome-text { background: linear-gradient(180deg, #ffffff 0%, #cfd3da 35%, #8b8f98 55%, #dfe2e7 75%, #ffffff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .eyebrow { letter-spacing: 0.28em; }
+  .btn-primary { background-color: #d81e2c; color: #fff; box-shadow: 0 12px 30px -8px rgba(216,30,44,0.45); transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .25s ease, box-shadow .35s ease; }
+  .btn-primary:hover { background-color: #b3141f; transform: translateY(-2px); box-shadow: 0 16px 34px -6px rgba(216,30,44,0.6); }
+  .btn-primary:focus-visible { outline: 2px solid #d81e2c; outline-offset: 3px; }
+  .btn-outline { border: 1px solid rgba(255,255,255,0.25); color: #f3f3f1; transition: border-color .3s ease, background-color .3s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.6); background-color: rgba(255,255,255,0.06); transform: translateY(-2px); }
+  .btn-outline:focus-visible { outline: 2px solid #c7cbd3; outline-offset: 3px; }
+  .nav-link { position: relative; color: #d7d7d9; transition: color .25s ease; }
+  .nav-link::after { content: ""; position: absolute; left:0; right:0; bottom:-6px; height:1px; background: #d81e2c; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+  .nav-link:hover { color: #ffffff; }
+  .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+  .nav-link.active { color: #ffffff; }
+  #mobileMenu { transition: max-height .4s ease, opacity .3s ease; }
+  .acc-btn[aria-expanded="true"] .acc-icon { transform: rotate(45deg); }
+  .acc-icon { transition: transform .3s ease; }
+  .acc-panel { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .watermark { font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 0.02em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.06); }
+</style>
+</head>
+<body class="bg-pmbg text-pmwhite font-body antialiased">
+
+<!-- NAV -->
+<header class="fixed top-0 inset-x-0 z-50 bg-pmbg/90 backdrop-blur border-b border-pmline">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-20">
+    <a href="index.html" class="flex items-center gap-3 shrink-0">
+      <img src="assets/img/pm-logo-full.png" alt="Prestige Motion Car Rentals" class="h-14 w-auto">
+    </a>
+    <nav class="hidden lg:flex items-center gap-9 font-display text-sm uppercase tracking-widest">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="fleet.html" class="nav-link">Fleet</a>
+      <a href="how-it-works.html" class="nav-link">How It Works</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="faq.html" class="nav-link active">FAQ</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="tel:+16789024553" class="btn-outline rounded-full px-5 py-2.5 text-sm font-medium flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        (678) 902-4553
+      </a>
+      <a href="contact.html" class="btn-primary rounded-full px-6 py-2.5 text-sm font-semibold font-display uppercase tracking-wide">Rent Now</a>
+    </div>
+    <button id="menuBtn" class="lg:hidden text-pmwhite" aria-label="Toggle menu" aria-expanded="false">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div id="mobileMenu" class="lg:hidden overflow-hidden max-h-0 opacity-0 border-t border-pmline">
+    <div class="px-5 py-6 flex flex-col gap-5 font-display uppercase tracking-widest text-sm bg-pmbg">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="fleet.html" class="nav-link">Fleet</a>
+      <a href="how-it-works.html" class="nav-link">How It Works</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="faq.html" class="nav-link active">FAQ</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <div class="flex flex-col gap-3 pt-3">
+        <a href="tel:+16789024553" class="btn-outline rounded-full px-5 py-3 text-center text-sm">(678) 902-4553</a>
+        <a href="contact.html" class="btn-primary rounded-full px-5 py-3 text-center text-sm font-semibold">Rent Now</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative pt-20">
+  <div class="relative h-[38vh] min-h-[280px] w-full overflow-hidden">
+    <img src="https://placehold.co/1920x700/0e0e10/2a2a2e?text=FAQ" class="absolute inset-0 w-full h-full object-cover" alt="Prestige Motion frequently asked questions">
+    <div class="absolute inset-0 bg-gradient-to-t from-pmbg via-pmbg/60 to-pmbg/20"></div>
+    <div class="grain absolute inset-0"></div>
+    <div class="relative h-full max-w-7xl mx-auto px-5 md:px-8 flex flex-col justify-end pb-14">
+      <p class="eyebrow font-display uppercase text-pmsilver text-xs mb-4">Frequently Asked Questions</p>
+      <h1 class="font-display uppercase text-4xl md:text-6xl leading-tight">Got <span class="chrome-text">Questions?</span></h1>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ LIST -->
+<section class="bg-pmbg py-24">
+  <div class="max-w-4xl mx-auto px-5 md:px-8">
+    <div class="space-y-3">
+
+      <div class="border border-pmline rounded-xl overflow-hidden">
+        <button class="acc-btn w-full flex items-center justify-between px-6 py-5 text-left font-display uppercase text-sm tracking-wide" aria-expanded="true">
+          What documents are required to rent?
+          <span class="acc-icon text-pmred text-xl leading-none">+</span>
+        </button>
+        <div class="acc-panel px-6 text-sm text-pmmute leading-6" style="max-height:200px;"><p class="pb-5">You'll need a valid driver's license, proof of insurance, and a working phone number and email for automated communication. All documents are uploaded digitally during booking.</p></div>
+      </div>
+
+      <div class="border border-pmline rounded-xl overflow-hidden">
+        <button class="acc-btn w-full flex items-center justify-between px-6 py-5 text-left font-display uppercase text-sm tracking-wide" aria-expanded="false">
+          Is a security deposit required?
+          <span class="acc-icon text-pmred text-xl leading-none">+</span>
+        </button>
+        <div class="acc-panel px-6 text-sm text-pmmute leading-6"><p class="pb-5">Yes, a refundable security deposit is required at booking. The amount and hold method are confirmed before your rental is finalized.</p></div>
+      </div>
+
+      <div class="border border-pmline rounded-xl overflow-hidden">
+        <button class="acc-btn w-full flex items-center justify-between px-6 py-5 text-left font-display uppercase text-sm tracking-wide" aria-expanded="false">
+          Can I extend my rental?
+          <span class="acc-icon text-pmred text-xl leading-none">+</span>
+        </button>
+        <div class="acc-panel px-6 text-sm text-pmmute leading-6"><p class="pb-5">Absolutely. We'll send an automated extension offer with a secure payment link before your return date, so there's no need to call in.</p></div>
+      </div>
+
+      <div class="border border-pmline rounded-xl overflow-hidden">
+        <button class="acc-btn w-full flex items-center justify-between px-6 py-5 text-left font-display uppercase text-sm tracking-wide" aria-expanded="false">
+          What happens if I'm late returning the vehicle?
+          <span class="acc-icon text-pmred text-xl leading-none">+</span>
+        </button>
+        <div class="acc-panel px-6 text-sm text-pmmute leading-6"><p class="pb-5">Late returns may incur an additional daily charge. If you need more time, extend your rental in advance to avoid extra fees.</p></div>
+      </div>
+
+      <div class="border border-pmline rounded-xl overflow-hidden">
+        <button class="acc-btn w-full flex items-center justify-between px-6 py-5 text-left font-display uppercase text-sm tracking-wide" aria-expanded="false">
+          What insurance is needed?
+          <span class="acc-icon text-pmred text-xl leading-none">+</span>
+        </button>
+        <div class="acc-panel px-6 text-sm text-pmmute leading-6"><p class="pb-5">You must carry valid personal auto insurance that covers rental vehicles, or purchase supplemental coverage where available.</p></div>
+      </div>
+
+      <div class="border border-pmline rounded-xl overflow-hidden">
+        <button class="acc-btn w-full flex items-center justify-between px-6 py-5 text-left font-display uppercase text-sm tracking-wide" aria-expanded="false">
+          What is the minimum age requirement?
+          <span class="acc-icon text-pmred text-xl leading-none">+</span>
+        </button>
+        <div class="acc-panel px-6 text-sm text-pmmute leading-6"><p class="pb-5">Renters must be at least 21 years old. Drivers under 25 may be subject to an additional young-driver fee.</p></div>
+      </div>
+
+      <div class="border border-pmline rounded-xl overflow-hidden">
+        <button class="acc-btn w-full flex items-center justify-between px-6 py-5 text-left font-display uppercase text-sm tracking-wide" aria-expanded="false">
+          How does self-service pickup actually work?
+          <span class="acc-icon text-pmred text-xl leading-none">+</span>
+        </button>
+        <div class="acc-panel px-6 text-sm text-pmmute leading-6"><p class="pb-5">After approval, you'll receive the pickup location, lockbox instructions, and a unique vehicle access code by text and email. No rental desk or staff required.</p></div>
+      </div>
+
+      <div class="border border-pmline rounded-xl overflow-hidden">
+        <button class="acc-btn w-full flex items-center justify-between px-6 py-5 text-left font-display uppercase text-sm tracking-wide" aria-expanded="false">
+          What areas do you serve?
+          <span class="acc-icon text-pmred text-xl leading-none">+</span>
+        </button>
+        <div class="acc-panel px-6 text-sm text-pmmute leading-6"><p class="pb-5">We currently serve Atlanta, Maryland, Washington DC, and Northern Virginia, with additional metro areas planned as our fleet grows.</p></div>
+      </div>
+
+      <div class="border border-pmline rounded-xl overflow-hidden">
+        <button class="acc-btn w-full flex items-center justify-between px-6 py-5 text-left font-display uppercase text-sm tracking-wide" aria-expanded="false">
+          How is the vehicle returned?
+          <span class="acc-icon text-pmred text-xl leading-none">+</span>
+        </button>
+        <div class="acc-panel px-6 text-sm text-pmmute leading-6"><p class="pb-5">Return the vehicle to the designated location, upload return photos through the link we send you, lock the vehicle, and complete a short digital checklist. Automation verifies everything is complete.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="bg-pmbg2 border-t border-pmline py-24">
+  <div class="max-w-5xl mx-auto px-5 md:px-8 text-center">
+    <h2 class="font-display uppercase text-3xl md:text-5xl leading-tight mb-6">Still Have <span class="chrome-text">Questions?</span></h2>
+    <p class="text-pmmute mb-9 max-w-xl mx-auto leading-7">Reach out and our team will get back to you quickly.</p>
+    <a href="contact.html" class="btn-primary inline-flex rounded-full px-9 py-4 font-display uppercase tracking-wide text-sm">Contact Us &rarr;</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-pmbg border-t border-pmline pt-20 pb-8 overflow-hidden">
+  <p class="watermark absolute -bottom-6 left-1/2 -translate-x-1/2 text-[16vw] leading-none whitespace-nowrap select-none pointer-events-none">PRESTIGE MOTION</p>
+  <div class="relative max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-14">
+      <div>
+        <img src="assets/img/pm-logo-on-black.png" alt="Prestige Motion" class="h-16 w-auto mb-5">
+        <p class="text-pmmute text-sm leading-6 mb-5">Reliable vehicles. Premium experience. Hassle-free rentals.</p>
+        <div class="flex gap-3">
+          <a href="https://www.instagram.com/prestige.motion?utm_source=qr" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-pmline flex items-center justify-center hover:border-pmsilver/50 transition-colors" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          <a href="#" class="w-9 h-9 rounded-full border border-pmline flex items-center justify-center hover:border-pmsilver/50 transition-colors" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 9h3V5h-3a4 4 0 00-4 4v2H7v4h3v7h4v-7h3l1-4h-4V9a1 1 0 011-1z"/></svg></a>
+          <a href="#" class="w-9 h-9 rounded-full border border-pmline flex items-center justify-center hover:border-pmsilver/50 transition-colors" aria-label="TikTok"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 4v10.5a3.5 3.5 0 11-3.5-3.5c.2 0 .3 0 .5.03V8a6.5 6.5 0 106.5 6.5V8.2A6.9 6.9 0 0021 9V6a5 5 0 01-4-2z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-display uppercase text-sm tracking-wide mb-5">Quick Links</h4>
+        <ul class="space-y-3 text-sm text-pmmute">
+          <li><a href="index.html" class="hover:text-pmwhite transition-colors">Home</a></li>
+          <li><a href="fleet.html" class="hover:text-pmwhite transition-colors">Fleet</a></li>
+          <li><a href="how-it-works.html" class="hover:text-pmwhite transition-colors">How It Works</a></li>
+          <li><a href="about.html" class="hover:text-pmwhite transition-colors">About</a></li>
+          <li><a href="faq.html" class="hover:text-pmwhite transition-colors">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display uppercase text-sm tracking-wide mb-5">Service Area</h4>
+        <ul class="space-y-3 text-sm text-pmmute">
+          <li>Atlanta, GA</li><li>Maryland</li><li>Washington, DC</li><li>Northern Virginia</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display uppercase text-sm tracking-wide mb-5">Contact Us</h4>
+        <ul class="space-y-3 text-sm text-pmmute">
+          <li>(678) 902-4553</li><li>prestigemotionauto@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-3 mb-8">
+      <span class="px-3 py-1.5 rounded border border-pmline text-xs text-pmmute">VISA</span>
+      <span class="px-3 py-1.5 rounded border border-pmline text-xs text-pmmute">MASTERCARD</span>
+      <span class="px-3 py-1.5 rounded border border-pmline text-xs text-pmmute">AMEX</span>
+      <span class="px-3 py-1.5 rounded border border-pmline text-xs text-pmmute">PAYPAL</span>
+    </div>
+    <div class="border-t border-pmline pt-6 flex flex-col sm:flex-row justify-between gap-4 text-xs text-pmmute">
+      <p>&copy; 2026 Prestige Motion. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-pmwhite transition-colors">Terms &amp; Conditions</a>
+        <a href="#" class="hover:text-pmwhite transition-colors">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  let open = false;
+  menuBtn.addEventListener('click', () => {
+    open = !open;
+    menuBtn.setAttribute('aria-expanded', open);
+    mobileMenu.style.maxHeight = open ? mobileMenu.scrollHeight + 'px' : '0px';
+    mobileMenu.style.opacity = open ? '1' : '0';
+  });
+
+  document.querySelectorAll('.acc-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const panel = btn.nextElementSibling;
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', !isOpen);
+      panel.style.maxHeight = isOpen ? '0px' : panel.scrollHeight + 'px';
+    });
+  });
+</script>
+
+</body>
+</html>
