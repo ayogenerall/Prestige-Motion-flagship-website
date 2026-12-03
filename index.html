@@ -775,5 +775,114 @@
   });
 </script>
 
+<script>
+  // ============================================================
+  // BOOKING FORM -> Supabase (ayo-control-center)
+  // Posts to the prestige-booking edge function, which creates a CRM
+  // contact + a rental_bookings row server-side. No private keys live here.
+  // ============================================================
+  (function () {
+    var BOOKING_ENDPOINT = 'https://blgdyknvznzztwuidijo.supabase.co/functions/v1/prestige-booking';
+    var BUSINESS_SLUG = 'prestige-motion';
+    var PHONE = '(678) 902-4553';
+
+    var form = document.getElementById('bookingForm');
+    if (!form) return;
+
+    var statusEl = form.querySelector('.form-status');
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var defaultLabel = submitBtn ? submitBtn.textContent : 'Send Enquiry';
+
+    function setStatus(msg, kind) {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.style.color =
+        kind === 'error' ? '#ff6b6b' : kind === 'success' ? '#7ddf8f' : '#9b9ba3';
+    }
+
+    function val(name) {
+      var el = form.querySelector('[name="' + name + '"]');
+      return el ? el.value.trim() : '';
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var fullName = val('full_name');
+      var email = val('email');
+      var pickup = val('pickup_date');
+      var ret = val('return_date');
+
+      if (!fullName) { setStatus('Please enter your name.', 'error'); return; }
+      if (fullName.split(/\s+/).length < 2) {
+        setStatus('Please enter your first and last name.', 'error'); return;
+      }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        setStatus('Please enter a valid email address.', 'error'); return;
+      }
+      if (pickup && ret && ret < pickup) {
+        setStatus('Return date cannot be before the pickup date.', 'error'); return;
+      }
+
+      var vehicleSel = form.querySelector('[name="vehicle_name"]');
+      var vehicleSlug = '';
+      var vehicleName = '';
+      if (vehicleSel) {
+        vehicleName = vehicleSel.value;
+        var opt = vehicleSel.options[vehicleSel.selectedIndex];
+        vehicleSlug = opt ? (opt.getAttribute('data-slug') || '') : '';
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.6';
+        submitBtn.textContent = 'Sending...';
+      }
+      setStatus('Sending your request...', 'info');
+
+      fetch(BOOKING_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          business_slug: BUSINESS_SLUG,
+          full_name: fullName,
+          email: email,
+          phone: val('phone'),
+          vehicle_name: vehicleName,
+          vehicle_slug: vehicleSlug,
+          pickup_date: pickup,
+          return_date: ret,
+          notes: val('notes'),
+          company_website: val('company_website'),
+          page: form.getAttribute('data-page') || location.pathname
+        })
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          if (result.ok && result.data.ok) {
+            form.reset();
+            setStatus('Thanks. Your request is in. We will text or email you shortly to confirm.', 'success');
+          } else {
+            setStatus(result.data.error || ('Something went wrong. Please call ' + PHONE + '.'), 'error');
+          }
+        })
+        .catch(function () {
+          setStatus('Network error. Please call ' + PHONE + '.', 'error');
+        })
+        .then(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '';
+            submitBtn.textContent = defaultLabel;
+          }
+        });
+    });
+  })();
+</script>
+
 </body>
 </html>
