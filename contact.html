@@ -50,6 +50,24 @@
   #mobileMenu { transition: max-height .4s ease, opacity .3s ease; }
   .watermark { font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 0.02em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.06); }
   input:focus, select:focus, textarea:focus { outline: none; }
+
+  /* Native date fields: force dark rendering so the calendar icon is visible
+     against the dark field, and the picker popup opens dark instead of white. */
+  input[type="date"] {
+    color-scheme: dark;
+    cursor: pointer;
+    min-height: 46px;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(1.8);
+    opacity: 0.7;
+    cursor: pointer;
+    padding-left: 4px;
+    transition: opacity .2s ease;
+  }
+  input[type="date"]:hover::-webkit-calendar-picker-indicator,
+  input[type="date"]:focus::-webkit-calendar-picker-indicator { opacity: 1; }
+  input[type="date"]::-webkit-inner-spin-button { display: none; }
 </style>
 </head>
 <body class="bg-pmbg text-pmwhite font-body antialiased">
@@ -298,6 +316,48 @@
     var submitBtn = form.querySelector('button[type="submit"]');
     var defaultLabel = submitBtn ? submitBtn.textContent : 'Send Enquiry';
 
+    // ---- Date fields -------------------------------------------------
+    // Clicking anywhere in the field opens the picker (not just the small
+    // icon), no past dates, and the Acura TL 2-day minimum is enforced.
+    var MIN_RENTAL_DAYS = 2;
+    var pickupEl = form.querySelector('[name="pickup_date"]');
+    var returnEl = form.querySelector('[name="return_date"]');
+
+    function ymdLocal(d) {
+      var m = String(d.getMonth() + 1);
+      var day = String(d.getDate());
+      if (m.length < 2) m = '0' + m;
+      if (day.length < 2) day = '0' + day;
+      return d.getFullYear() + '-' + m + '-' + day;
+    }
+    function addDays(dateStr, n) {
+      var d = new Date(dateStr + 'T00:00:00');
+      d.setDate(d.getDate() + n);
+      return ymdLocal(d);
+    }
+
+    var todayStr = ymdLocal(new Date());
+    if (pickupEl) pickupEl.min = todayStr;
+    if (returnEl) returnEl.min = addDays(todayStr, MIN_RENTAL_DAYS);
+
+    [pickupEl, returnEl].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener('click', function () {
+        if (typeof el.showPicker === 'function') {
+          try { el.showPicker(); } catch (err) { /* older browsers: native icon still works */ }
+        }
+      });
+    });
+
+    if (pickupEl && returnEl) {
+      pickupEl.addEventListener('change', function () {
+        if (!pickupEl.value) return;
+        var earliest = addDays(pickupEl.value, MIN_RENTAL_DAYS);
+        returnEl.min = earliest;
+        if (!returnEl.value || returnEl.value < earliest) returnEl.value = earliest;
+      });
+    }
+
     function setStatus(msg, kind) {
       if (!statusEl) return;
       statusEl.textContent = msg;
@@ -325,8 +385,11 @@
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
         setStatus('Please enter a valid email address.', 'error'); return;
       }
-      if (pickup && ret && ret < pickup) {
-        setStatus('Return date cannot be before the pickup date.', 'error'); return;
+      if (pickup && pickup < todayStr) {
+        setStatus('Pickup date cannot be in the past.', 'error'); return;
+      }
+      if (pickup && ret && ret < addDays(pickup, MIN_RENTAL_DAYS)) {
+        setStatus('Minimum rental is ' + MIN_RENTAL_DAYS + ' days. Please choose a later return date.', 'error'); return;
       }
 
       var vehicleSel = form.querySelector('[name="vehicle_name"]');
